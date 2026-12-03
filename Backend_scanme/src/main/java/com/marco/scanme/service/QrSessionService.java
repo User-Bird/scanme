@@ -119,7 +119,7 @@ public class QrSessionService {
 
     private SessionStateResponse toState(ScheduleSlot slot, AttendanceSession session, LocalDateTime now) {
         GroupName g = slot.getAssignment().getGroupName();
-        String groupLabel = g.getType() + " " + g.getSpecialty() + " - year " + g.getStudyYear();
+        String groupLabel = g.getType() + " " + g.getSpecialty() + " - S" + g.getSemester();
         Instant expiresAt = LocalDateTime.of(now.toLocalDate(), slot.getEndTime())
                 .atZone(clock.getZone()).toInstant();
         boolean has = session != null;

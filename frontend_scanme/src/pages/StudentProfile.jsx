@@ -19,7 +19,7 @@ export default function StudentProfile() {
                     firstName: p.firstName, lastName: p.lastName, email: p.email,
                     massarCode: p.massarCode, age: p.age ?? '',
                 })
-                setGroup(`${p.groupType === 'MASTER' ? 'Master' : 'Licence'} - ${p.specialty} - year ${p.studyYear}`)
+                setGroup(`${p.groupType === 'MASTER' ? 'Master' : 'Licence'} - ${p.specialty} - S${p.semester}`)
             })
             .catch((e) => setError(e.message))
     }, [])

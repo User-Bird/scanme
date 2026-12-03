@@ -62,7 +62,7 @@ export default function TeacherProfile() {
                     <div key={a.id} className="border border-slate-200 rounded-xl p-3">
                         <p className="font-medium">{a.moduleName}</p>
                         <p className="text-sm text-slate-500">
-                            {a.groupType === 'MASTER' ? 'Master' : 'Licence'} - {a.specialty} - year {a.studyYear}
+                            {a.groupType === 'MASTER' ? 'Master' : 'Licence'} - {a.specialty} - S{a.semester}
                         </p>
                         <ul className="text-sm mt-2 space-y-1">
                             {a.slots.map((s) => (

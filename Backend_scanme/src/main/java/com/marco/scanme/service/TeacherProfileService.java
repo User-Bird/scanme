@@ -70,7 +70,7 @@ public class TeacherProfileService {
                     GroupName g = a.getGroupName();
                     return new TeacherProfileResponse.AssignmentView(
                             a.getId(), a.getModule().getId(), a.getModule().getName(),
-                            g.getId(), g.getType().name(), g.getSpecialty(), g.getStudyYear(), slots);
+                            g.getId(), g.getType().name(), g.getSpecialty(), g.getStudyYear(), g.getSemester(), slots);
                 }).toList();
         return new TeacherProfileResponse(t.getId(), t.getFirstName(), t.getLastName(),
                 t.getEmail(), t.getPhone(), assignments);

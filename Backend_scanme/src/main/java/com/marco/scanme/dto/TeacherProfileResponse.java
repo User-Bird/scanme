@@ -10,7 +10,7 @@ public record TeacherProfileResponse(
 
     public record AssignmentView(
             Long id, Long moduleId, String moduleName,
-            Long groupNameId, String groupType, String specialty, int studyYear,
+            Long groupNameId, String groupType, String specialty, int studyYear, int semester,
             List<SlotView> slots) {}
 
     public record SlotView(Long id, DayOfWeek dayOfWeek, LocalTime startTime, LocalTime endTime) {}

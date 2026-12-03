@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './AuthContext'
 import Layout from './components/Layout'
-import Placeholder from './components/Placeholder'
 import Login from './pages/Login'
 import RegisterStudent from './pages/RegisterStudent'
 import RegisterTeacher from './pages/RegisterTeacher'
@@ -10,6 +9,7 @@ import StudentScan from './pages/StudentScan'
 import TeacherProfile from './pages/TeacherProfile'
 import StudentAbsences from './pages/StudentAbsences'
 import TeacherMain from './pages/TeacherMain'
+import TeacherAttendance from './pages/TeacherAttendance'
 
 const studentMenu = [
     { to: '/student/profile', label: 'Profile' },
@@ -51,7 +51,7 @@ export default function App() {
 
             <Route path="/teacher" element={<Guard role="TEACHER"><Layout items={teacherMenu} /></Guard>}>
                 <Route index element={<TeacherMain />} />
-                <Route path="attendance" element={<Placeholder title="Attendance" note="The table comes in F9." />} />
+                <Route path="attendance" element={<TeacherAttendance />} />
                 <Route path="profile" element={<TeacherProfile />} />
             </Route>
 

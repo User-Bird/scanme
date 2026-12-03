@@ -8,7 +8,7 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "group_names",
-        uniqueConstraints = @UniqueConstraint(columnNames = {"type", "specialty", "studyYear"}))
+        uniqueConstraints = @UniqueConstraint(columnNames = {"type", "specialty", "semester"}))
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor
 public class GroupName {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,8 +19,11 @@ public class GroupName {
     private GroupType type;
 
     @Column(nullable = false)
-    private String specialty;   // "Math", "IT", "Software Engineering"...
+    private String specialty;
 
     @Column(nullable = false)
-    private int studyYear;      // 1-3 for licence, 1-2 for master
+    private int studyYear;      // 1-3 licence, 1-2 master
+
+    @Column(nullable = false)
+    private int semester;       // 1-6 licence, 1-4 master
 }

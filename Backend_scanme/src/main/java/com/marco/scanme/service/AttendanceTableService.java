@@ -88,7 +88,7 @@ public class AttendanceTableService {
         }
 
         GroupName g = a.getGroupName();
-        String label = g.getType() + " " + g.getSpecialty() + " - year " + g.getStudyYear();
+        String label = g.getType() + " " + g.getSpecialty() + " - S" + g.getSemester();
         return new AttendanceTableResponse(a.getId(), a.getModule().getName(), label, periods, rows);
     }
 }

@@ -7,27 +7,22 @@ import { card, cardWide, input, button } from '../ui'
 
 const DAYS = [
     ['MONDAY', 'Monday'], ['TUESDAY', 'Tuesday'], ['WEDNESDAY', 'Wednesday'],
-    ['THURSDAY', 'Thursday'], ['FRIDAY', 'Friday'], ['SATURDAY', 'Saturday'], ['SUNDAY', 'Sunday'],
+    ['THURSDAY', 'Thursday'], ['FRIDAY', 'Friday'], ['SATURDAY', 'Saturday'],
 ]
 
-// every period is exactly 2 hours, so the user only picks the start time
-// every period is exactly 2 hours, so the user only picks the start time
-function addTwoHours(t) {
-    const [h, m] = t.split(':').map(Number)
-    return `${String(h + 2).padStart(2, '0')}:${String(m).padStart(2, '0')}`
-}
-
-const TIMES = []
-for (let h = 8; h <= 16; h++) {
-    TIMES.push(`${String(h).padStart(2, '0')}:00`)
-    if (h < 16) TIMES.push(`${String(h).padStart(2, '0')}:30`)
-}
+// the 4 fixed periods of the school day
+const PERIODS = [
+    { start: '08:30', end: '10:15' },
+    { start: '10:30', end: '12:15' },
+    { start: '13:30', end: '15:15' },
+    { start: '15:30', end: '17:15' },
+]
 
 const newAssignment = () => ({
     moduleId: '', groupNameId: '',
     slots: [
-        { dayOfWeek: 'MONDAY', startTime: '08:00' },
-        { dayOfWeek: 'MONDAY', startTime: '10:00' },
+        { dayOfWeek: 'MONDAY', period: 0 },
+        { dayOfWeek: 'MONDAY', period: 1 },
     ],
 })
 
@@ -56,11 +51,9 @@ export default function RegisterTeacher() {
     function addSlot(i) {
         const list = assignments[i].slots
         const last = list[list.length - 1]
-        let next = { dayOfWeek: 'MONDAY', startTime: '08:00' }
-        if (last) {
-            const after = addTwoHours(last.startTime)
-            next = { dayOfWeek: last.dayOfWeek, startTime: TIMES.includes(after) ? after : '08:00' }
-        }
+        const next = last
+            ? { dayOfWeek: last.dayOfWeek, period: (last.period + 1) % PERIODS.length }
+            : { dayOfWeek: 'MONDAY', period: 0 }
         updateAssignment(i, { slots: [...list, next] })
     }
 
@@ -91,10 +84,6 @@ export default function RegisterTeacher() {
         for (const [i, a] of assignments.entries()) {
             if (!a.moduleId || !a.groupNameId) return `Choose a module and a group for subject #${i + 1}`
             if (a.slots.length < 2) return `Subject #${i + 1} needs at least 2 weekly periods`
-            for (const s of a.slots) {
-                if (!s.startTime) return 'Fill in every start time'
-                if (!TIMES.includes(s.startTime)) return 'Periods must be between 08:00 and 18:00'
-            }
         }
         return ''
     }
@@ -118,8 +107,8 @@ export default function RegisterTeacher() {
                         groupNameId: Number(a.groupNameId),
                         slots: a.slots.map((s) => ({
                             dayOfWeek: s.dayOfWeek,
-                            startTime: s.startTime,
-                            endTime: addTwoHours(s.startTime),
+                            startTime: PERIODS[s.period].start,
+                            endTime: PERIODS[s.period].end,
                         })),
                     })),
                 },
@@ -193,24 +182,24 @@ export default function RegisterTeacher() {
                                     {['LICENCE', 'MASTER'].map((t) => (
                                         <optgroup key={t} label={t === 'LICENCE' ? 'Licence' : 'Master'}>
                                             {groups.filter((g) => g.type === t).map((g) => (
-                                                <option key={g.id} value={g.id}>{g.specialty} - year {g.studyYear}</option>
+                                                <option key={g.id} value={g.id}>{g.specialty} - S{g.semester}</option>
                                             ))}
                                         </optgroup>
                                     ))}
                                 </select>
                             </div>
 
-                            <p className="text-xs text-slate-500">Weekly periods (at least 2, each lasts exactly 2 hours)</p>
+                            <p className="text-xs text-slate-500">Weekly periods (at least 2)</p>
                             {a.slots.map((s, j) => (
                                 <div key={j} className="flex flex-wrap items-center gap-2">
                                     <select className={input + ' !w-auto'} value={s.dayOfWeek}
                                             onChange={(e) => updateSlot(i, j, { dayOfWeek: e.target.value })}>
                                         {DAYS.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
                                     </select>
-                                    <select className={input + ' !w-auto'} value={s.startTime}
-                                            onChange={(e) => updateSlot(i, j, { startTime: e.target.value })}>
-                                        {TIMES.map((t) => (
-                                            <option key={t} value={t}>{t} to {addTwoHours(t)}</option>
+                                    <select className={input + ' !w-auto'} value={s.period}
+                                            onChange={(e) => updateSlot(i, j, { period: Number(e.target.value) })}>
+                                        {PERIODS.map((p, k) => (
+                                            <option key={k} value={k}>{p.start} to {p.end}</option>
                                         ))}
                                     </select>
                                     {a.slots.length > 2 && (
@@ -219,7 +208,7 @@ export default function RegisterTeacher() {
                                 </div>
                             ))}
                             <button type="button" className="text-sm text-blue-600" onClick={() => addSlot(i)}>
-                                + Add next 2-hour period
+                                + Add next period
                             </button>
                         </div>
                     ))}

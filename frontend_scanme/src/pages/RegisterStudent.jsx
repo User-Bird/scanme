@@ -64,7 +64,7 @@ export default function RegisterStudent() {
                             {['LICENCE', 'MASTER'].map((t) => (
                                 <optgroup key={t} label={t === 'LICENCE' ? 'Licence' : 'Master'}>
                                     {groups.filter((g) => g.type === t).map((g) => (
-                                        <option key={g.id} value={g.id}>{g.specialty} - year {g.studyYear}</option>
+                                        <option key={g.id} value={g.id}>{g.specialty} - S{g.semester}</option>
                                     ))}
                                 </optgroup>
                             ))}

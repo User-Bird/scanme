@@ -57,6 +57,6 @@ public class StudentProfileService {
         GroupName g = s.getGroupName();
         return new StudentProfileResponse(s.getId(), s.getFirstName(), s.getLastName(), s.getEmail(),
                 s.getMassarCode(), s.getAge(),
-                g.getId(), g.getType().name(), g.getSpecialty(), g.getStudyYear());
+                g.getId(), g.getType().name(), g.getSpecialty(), g.getStudyYear(), g.getSemester());
     }
 }

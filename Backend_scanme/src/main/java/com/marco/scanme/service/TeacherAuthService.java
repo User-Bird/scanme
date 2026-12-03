@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -74,8 +75,9 @@ public class TeacherAuthService {
             if (!pairs.add(a.moduleId() + "-" + a.groupNameId()))
                 throw bad("Same module and group listed twice");
             for (SlotRequest s : a.slots()) {
-                if (!s.endTime().equals(s.startTime().plusHours(2)))
-                    throw bad("Each period must be exactly 2 hours");
+                if (!s.endTime().isAfter(s.startTime())
+                        || Duration.between(s.startTime(), s.endTime()).toMinutes() > 240)
+                    throw bad("A period must end after it starts and last at most 4 hours");
                 all.add(s);
             }
         }
