@@ -1,23 +1,25 @@
 package com.marco.scanme.controller;
 
 import com.marco.scanme.dto.AttendanceTableResponse;
+import com.marco.scanme.dto.EditAttendanceRequest;
 import com.marco.scanme.security.AuthUser;
 import com.marco.scanme.service.AttendanceTableService;
+import com.marco.scanme.service.ManualAttendanceService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/teacher/attendance")
 @RequiredArgsConstructor
 public class TeacherAttendanceController {
     private final AttendanceTableService service;
+    private final ManualAttendanceService manualService;
 
     @GetMapping
     public AttendanceTableResponse table(
@@ -28,5 +30,10 @@ public class TeacherAttendanceController {
             @RequestParam(value = "to", required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         return service.table(u.id(), assignmentId, from, to);
+    }
+    @PutMapping
+    public Map<String, Integer> edit(@AuthenticationPrincipal AuthUser u,
+                                     @Valid @RequestBody EditAttendanceRequest r) {
+        return Map.of("updated", manualService.edit(u.id(), r));
     }
 }
