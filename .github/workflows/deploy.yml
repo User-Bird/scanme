@@ -1,0 +1,68 @@
+name: Deploy to droplet
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you also run it by hand from the Actions tab
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ---------- backend ----------
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'          # matches the toolchain in build.gradle
+          cache: gradle
+
+      - name: Build backend jar
+        working-directory: Backend_scanme
+        run: |
+          chmod +x gradlew
+          ./gradlew bootJar -x test --no-daemon
+          ls build/libs
+
+      # ---------- frontend ----------
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend_scanme/package-lock.json
+
+      - name: Build frontend
+        working-directory: frontend_scanme
+        run: |
+          npm ci
+          npm run build
+
+      # ---------- deploy ----------
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.DROPLET_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.DROPLET_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload frontend
+        run: |
+          rsync -az --delete frontend_scanme/dist/ \
+            deploy@${{ secrets.DROPLET_HOST }}:/var/www/scanme/
+
+      - name: Upload backend and restart
+        run: |
+          JAR=$(ls Backend_scanme/build/libs/*.jar | grep -v plain | head -n 1)
+          scp "$JAR" deploy@${{ secrets.DROPLET_HOST }}:/opt/scanme/scanme.jar.new
+          ssh deploy@${{ secrets.DROPLET_HOST }} \
+            "mv /opt/scanme/scanme.jar.new /opt/scanme/scanme.jar && sudo systemctl restart scanme"
+
+      - name: Check the backend came back up
+        run: |
+          sleep 25
+          ssh deploy@${{ secrets.DROPLET_HOST }} "systemctl is-active scanme"
