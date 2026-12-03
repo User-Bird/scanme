@@ -111,7 +111,7 @@ public class QrSessionService {
         attendanceRepo.saveAll(rows);
     }
 
-    private String newToken() {
+    public String newToken() {
         byte[] bytes = new byte[24];
         RANDOM.nextBytes(bytes);
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
