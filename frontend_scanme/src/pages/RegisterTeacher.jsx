@@ -11,13 +11,16 @@ const DAYS = [
 ]
 
 // every period is exactly 2 hours, so the user only picks the start time
+// every period is exactly 2 hours, so the user only picks the start time
 function addTwoHours(t) {
     const [h, m] = t.split(':').map(Number)
     return `${String(h + 2).padStart(2, '0')}:${String(m).padStart(2, '0')}`
-    const TIMES = []
-    for (let h = 6; h <= 21; h++) {
-        for (const m of ['00', '30']) TIMES.push(`${String(h).padStart(2, '0')}:${m}`)
-    }
+}
+
+const TIMES = []
+for (let h = 8; h <= 16; h++) {
+    TIMES.push(`${String(h).padStart(2, '0')}:00`)
+    if (h < 16) TIMES.push(`${String(h).padStart(2, '0')}:30`)
 }
 
 const newAssignment = () => ({
@@ -55,8 +58,8 @@ export default function RegisterTeacher() {
         const last = list[list.length - 1]
         let next = { dayOfWeek: 'MONDAY', startTime: '08:00' }
         if (last) {
-            const nextHour = Number(last.startTime.split(':')[0]) + 2
-            next = { dayOfWeek: last.dayOfWeek, startTime: nextHour > 21 ? '08:00' : addTwoHours(last.startTime) }
+            const after = addTwoHours(last.startTime)
+            next = { dayOfWeek: last.dayOfWeek, startTime: TIMES.includes(after) ? after : '08:00' }
         }
         updateAssignment(i, { slots: [...list, next] })
     }
@@ -90,7 +93,7 @@ export default function RegisterTeacher() {
             if (a.slots.length < 2) return `Subject #${i + 1} needs at least 2 weekly periods`
             for (const s of a.slots) {
                 if (!s.startTime) return 'Fill in every start time'
-                if (Number(s.startTime.split(':')[0]) > 21) return 'A period must end before midnight (start at 21:59 at the latest)'
+                if (!TIMES.includes(s.startTime)) return 'Periods must be between 08:00 and 18:00'
             }
         }
         return ''

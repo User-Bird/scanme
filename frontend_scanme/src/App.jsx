@@ -5,6 +5,9 @@ import Placeholder from './components/Placeholder'
 import Login from './pages/Login'
 import RegisterStudent from './pages/RegisterStudent'
 import RegisterTeacher from './pages/RegisterTeacher'
+import StudentProfile from './pages/StudentProfile'
+import StudentScan from './pages/StudentScan'
+import TeacherProfile from './pages/TeacherProfile'
 
 const studentMenu = [
     { to: '/student/profile', label: 'Profile' },
@@ -39,13 +42,13 @@ export default function App() {
             <Route path="/register/teacher" element={<RegisterTeacher />} />
 
             <Route path="/student" element={<Guard role="STUDENT"><Layout items={studentMenu} /></Guard>}>
-                <Route index element={<Placeholder title="Scan" note="The camera scanner comes in F6." />} />
-                <Route path="profile" element={<Placeholder title="Profile" note="Coming in F5." />} />
+                <Route index element={<StudentScan />} />
+                <Route path="profile" element={<StudentProfile />} />
                 <Route path="absences" element={<Placeholder title="Absences" note="Coming in F7." />} />
             </Route>
 
             <Route path="/teacher" element={<Guard role="TEACHER"><Layout items={teacherMenu} /></Guard>}>
-                <Route index element={<Placeholder title="Main" note="The QR code page comes in F8." />} />
+                <Route path="profile" element={<TeacherProfile />} />
                 <Route path="attendance" element={<Placeholder title="Attendance" note="The table comes in F9." />} />
                 <Route path="profile" element={<Placeholder title="Profile" note="Coming in F5." />} />
             </Route>
