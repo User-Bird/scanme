@@ -31,10 +31,4 @@ public class QrSessionController {
         return service.current(u.id());
     }
 
-    @GetMapping("/debug-time")
-    public Map<String, Object> debugTime() {
-        LocalDateTime now = LocalDateTime.now(clock);
-        return Map.of("now", now.toString(), "day", now.getDayOfWeek().toString(),
-                "zone", clock.getZone().toString());
-    }
 }
