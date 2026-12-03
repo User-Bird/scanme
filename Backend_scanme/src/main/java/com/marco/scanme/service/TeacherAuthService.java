@@ -5,6 +5,7 @@ import com.marco.scanme.entity.GroupName;
 import com.marco.scanme.entity.ScheduleSlot;
 import com.marco.scanme.entity.Teacher;
 import com.marco.scanme.entity.TeachingAssignment;
+import com.marco.scanme.entity.Module;
 import com.marco.scanme.repository.*;
 import com.marco.scanme.security.JwtService;
 import lombok.RequiredArgsConstructor;
