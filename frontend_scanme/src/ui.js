@@ -1,0 +1,5 @@
+export const card = 'w-full max-w-md bg-white rounded-2xl shadow p-6'
+export const input = 'w-full border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500'
+export const button = 'w-full bg-blue-600 text-white rounded-lg py-2 font-medium hover:bg-blue-700 disabled:opacity-50'
+export const tabOn = 'rounded-lg py-2 font-medium bg-blue-600 text-white'
+export const tabOff = 'rounded-lg py-2 font-medium bg-slate-100 text-slate-700'
