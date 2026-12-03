@@ -1,8 +1,9 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../AuthContext'
 
 export default function Layout({ items }) {
     const { auth, logout } = useAuth()
+    const wide = useLocation().pathname.endsWith('/attendance')
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col">
             <header className="bg-white shadow-sm px-4 py-3 flex items-center justify-between">
@@ -14,7 +15,7 @@ export default function Layout({ items }) {
                 <button onClick={logout} className="text-sm text-slate-600 hover:text-red-600">Log out</button>
             </header>
 
-            <main className="flex-1 w-full max-w-4xl mx-auto p-4 pb-24">
+            <main className={`flex-1 w-full mx-auto p-4 pb-24 ${wide ? 'max-w-none' : 'max-w-4xl'}`}>
                 <Outlet />
             </main>
 

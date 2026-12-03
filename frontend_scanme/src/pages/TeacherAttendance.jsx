@@ -121,7 +121,7 @@ export default function TeacherAttendance() {
                 <p className="text-center text-slate-500">No students in this group yet.</p>
             ) : (
                 <div ref={scroller} className="overflow-x-auto rounded-xl border bg-white">
-                    <table className="text-sm border-collapse">
+                    <table className="w-full text-sm border-collapse">
                         <thead>
                         <tr>
                             <th rowSpan={2} className="sticky left-0 z-10 bg-white text-left px-3 py-2 min-w-[150px] border-r">Student</th>
@@ -145,7 +145,7 @@ export default function TeacherAttendance() {
                                 {s.cells.map((c, i) => (
                                     <td key={i} className="border-l p-1 text-center">
                                         <button onClick={() => setEditing({ col: i, student: s })}
-                                                className={`w-9 h-9 rounded-lg font-bold ${cellStyle[c]}`}>{cellText[c]}</button>
+                                                className={`w-full min-w-[28px] h-9 rounded-lg font-bold ${cellStyle[c]}`}>{cellText[c]}</button>
                                     </td>
                                 ))}
                             </tr>
