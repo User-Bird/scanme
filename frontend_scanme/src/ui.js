@@ -3,3 +3,4 @@ export const input = 'w-full border border-slate-300 rounded-lg px-3 py-2 focus:
 export const button = 'w-full bg-blue-600 text-white rounded-lg py-2 font-medium hover:bg-blue-700 disabled:opacity-50'
 export const tabOn = 'rounded-lg py-2 font-medium bg-blue-600 text-white'
 export const tabOff = 'rounded-lg py-2 font-medium bg-slate-100 text-slate-700'
+export const cardWide = 'w-full max-w-2xl bg-white rounded-2xl shadow p-6'

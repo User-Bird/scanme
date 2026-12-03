@@ -1,30 +1,56 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './AuthContext'
+import Layout from './components/Layout'
+import Placeholder from './components/Placeholder'
 import Login from './pages/Login'
 import RegisterStudent from './pages/RegisterStudent'
-import Dashboard from './pages/Dashboard'
+import RegisterTeacher from './pages/RegisterTeacher'
+
+const studentMenu = [
+    { to: '/student/profile', label: 'Profile' },
+    { to: '/student', label: 'Scan', end: true },
+    { to: '/student/absences', label: 'Absences' },
+]
+const teacherMenu = [
+    { to: '/teacher', label: 'Main', end: true },
+    { to: '/teacher/attendance', label: 'Attendance' },
+    { to: '/teacher/profile', label: 'Profile' },
+]
 
 function Guard({ role, children }) {
-  const { auth } = useAuth()
-  if (!auth) return <Navigate to="/login" replace />
-  if (auth.role !== role) return <Navigate to="/" replace />
-  return children
+    const { auth } = useAuth()
+    if (!auth) return <Navigate to="/login" replace />
+    if (auth.role !== role) return <Navigate to="/" replace />
+    return children
 }
 
 function Home() {
-  const { auth } = useAuth()
-  if (!auth) return <Navigate to="/login" replace />
-  return <Navigate to={auth.role === 'TEACHER' ? '/teacher' : '/student'} replace />
+    const { auth } = useAuth()
+    if (!auth) return <Navigate to="/login" replace />
+    return <Navigate to={auth.role === 'TEACHER' ? '/teacher' : '/student'} replace />
 }
 
 export default function App() {
-  return (
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register/student" element={<RegisterStudent />} />
-        <Route path="/student" element={<Guard role="STUDENT"><Dashboard title="Student area" /></Guard>} />
-        <Route path="/teacher" element={<Guard role="TEACHER"><Dashboard title="Teacher area" /></Guard>} />
-      </Routes>
-  )
+    return (
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register/student" element={<RegisterStudent />} />
+            <Route path="/register/teacher" element={<RegisterTeacher />} />
+
+            <Route path="/student" element={<Guard role="STUDENT"><Layout items={studentMenu} /></Guard>}>
+                <Route index element={<Placeholder title="Scan" note="The camera scanner comes in F6." />} />
+                <Route path="profile" element={<Placeholder title="Profile" note="Coming in F5." />} />
+                <Route path="absences" element={<Placeholder title="Absences" note="Coming in F7." />} />
+            </Route>
+
+            <Route path="/teacher" element={<Guard role="TEACHER"><Layout items={teacherMenu} /></Guard>}>
+                <Route index element={<Placeholder title="Main" note="The QR code page comes in F8." />} />
+                <Route path="attendance" element={<Placeholder title="Attendance" note="The table comes in F9." />} />
+                <Route path="profile" element={<Placeholder title="Profile" note="Coming in F5." />} />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+    )
 }

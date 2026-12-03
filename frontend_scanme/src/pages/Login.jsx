@@ -45,7 +45,11 @@ export default function Login() {
                     <button className={button} disabled={loading}>{loading ? 'Please wait...' : 'Log in'}</button>
                 </form>
                 <p className="text-sm text-center mt-4">
-                    New student? <Link className="text-blue-600" to="/register/student">Create an account</Link>
+                    {role === 'student' ? (
+                        <>New student? <Link className="text-blue-600" to="/register/student">Create an account</Link></>
+                    ) : (
+                        <>New teacher? <Link className="text-blue-600" to="/register/teacher">Create an account</Link></>
+                    )}
                 </p>
             </div>
         </div>

@@ -3,16 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../AuthContext'
 import { card, input, button } from '../ui'
-
-function Field({ label, error, ...props }) {
-    return (
-        <label className="block">
-            <span className="text-sm text-slate-600">{label}</span>
-            <input className={input} {...props} />
-            {error && <span className="text-red-600 text-xs">{error}</span>}
-        </label>
-    )
-}
+import Field from '../components/Field'
 
 export default function RegisterStudent() {
     const { login } = useAuth()
