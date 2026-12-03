@@ -8,6 +8,8 @@ import RegisterTeacher from './pages/RegisterTeacher'
 import StudentProfile from './pages/StudentProfile'
 import StudentScan from './pages/StudentScan'
 import TeacherProfile from './pages/TeacherProfile'
+import StudentAbsences from './pages/StudentAbsences'
+import TeacherMain from './pages/TeacherMain'
 
 const studentMenu = [
     { to: '/student/profile', label: 'Profile' },
@@ -44,13 +46,13 @@ export default function App() {
             <Route path="/student" element={<Guard role="STUDENT"><Layout items={studentMenu} /></Guard>}>
                 <Route index element={<StudentScan />} />
                 <Route path="profile" element={<StudentProfile />} />
-                <Route path="absences" element={<Placeholder title="Absences" note="Coming in F7." />} />
+                <Route path="absences" element={<StudentAbsences />} />
             </Route>
 
             <Route path="/teacher" element={<Guard role="TEACHER"><Layout items={teacherMenu} /></Guard>}>
-                <Route path="profile" element={<TeacherProfile />} />
+                <Route index element={<TeacherMain />} />
                 <Route path="attendance" element={<Placeholder title="Attendance" note="The table comes in F9." />} />
-                <Route path="profile" element={<Placeholder title="Profile" note="Coming in F5." />} />
+                <Route path="profile" element={<TeacherProfile />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
